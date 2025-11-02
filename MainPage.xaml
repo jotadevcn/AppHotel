@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppHotel.MainPage"
+             Title="App Hotel">
+
+	<ScrollView>
+		<VerticalStackLayout Spacing="20" Padding="30">
+
+			<!-- Imagem do Hotel -->
+			<Image Source="hotel.jpg"
+                   HeightRequest="300"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center" />
+
+			<Label Text="Reserva de Hotel"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+			<!-- Nome do Hóspede -->
+			<Label Text="Nome do Hóspede:"/>
+			<Entry x:Name="txtNome"
+                   Placeholder="Digite seu nome"/>
+
+			<!-- Número de Quartos com Stepper -->
+			<Label Text="Número de Quartos:"/>
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="*" />
+					<ColumnDefinition Width="Auto" />
+				</Grid.ColumnDefinitions>
+
+				<Label x:Name="lblQuartos"
+                       Text="Quartos: 1"
+                       VerticalOptions="Center"/>
+
+				<Stepper Grid.Column="1"
+                        Minimum="1"
+                        Maximum="10"
+                        Increment="1"
+                        ValueChanged="OnStepperValueChanged"/>
+			</Grid>
+
+			<!-- Data de Entrada com DatePicker -->
+			<Label Text="Data de Entrada:"/>
+			<DatePicker x:Name="dtpEntrada"
+                       Format="dd/MM/yyyy" />
+
+			<!-- Data de Saída com DatePicker -->
+			<Label Text="Data de Saída:"/>
+			<DatePicker x:Name="dtpSaida"
+                       Format="dd/MM/yyyy" />
+
+			<!-- Tipo de Quarto com Picker -->
+			<Label Text="Tipo de Quarto:"/>
+			<Picker x:Name="pkrTipoQuarto"
+                   Title="Selecione o tipo de quarto">
+				<Picker.Items>
+					<x:String>Standard</x:String>
+					<x:String>Deluxe</x:String>
+					<x:String>Suíte</x:String>
+					<x:String>Família</x:String>
+				</Picker.Items>
+			</Picker>
+
+			<!-- Botão para Confirmar -->
+			<Button Text="Confirmar Reserva"
+                   Clicked="OnConfirmarClicked"
+                   BackgroundColor="Blue"
+                   TextColor="White" />
+
+			<!-- BOTÃO NOVO PARA TELA SOBRE -->
+			<Button Text="Sobre"
+                   Clicked="OnSobreClicked"
+                   BackgroundColor="Gray"
+                   TextColor="White" />
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>
