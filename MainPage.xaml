@@ -8,7 +8,7 @@
 	<ScrollView>
 		<VerticalStackLayout Spacing="25" Padding="25">
 
-			<!-- HEADER COM EMOJI -->
+			<!-- HEADER -->
 			<VerticalStackLayout Spacing="15" HorizontalOptions="Center">
 				<Label Text="🏨 Reserve seu Hotel"
                        FontSize="28"
@@ -128,7 +128,7 @@
                 </VerticalStackLayout>
 			</Frame>
 
-			<!-- BOTÕES COM EMOJIS -->
+			<!-- BOTÕES -->
 			<VerticalStackLayout Spacing="12">
 				<Button Text="✅ Confirmar Reserva"
                        Clicked="OnConfirmarClicked"
@@ -156,4 +156,5 @@
 
 		</VerticalStackLayout>
 	</ScrollView>
+
 </ContentPage>
