@@ -11,10 +11,10 @@ Principais Características
 - Performance Otimizada** - Navegação fluida entre telas
 
   Funcionalidades Técnicas
-- ✅ Orientação a Objetos - Estrutura modular e reutilizável
-- ✅ Validações de UI - Controle de dados e datas
-- ✅ Navegação Avançada - Transições suaves entre páginas
-- ✅ Responsividade - Layout adaptável para diferentes telas
+- Orientação a Objetos - Estrutura modular e reutilizável
+- Validações de UI - Controle de dados e datas
+- Navegação Avançada - Transições suaves entre páginas
+- Responsividade - Layout adaptável para diferentes telas
 
   Design & UX
 
