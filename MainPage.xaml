@@ -2,81 +2,158 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AppHotel.MainPage"
-             Title="App Hotel">
+             Title="App Hotel"
+             BackgroundColor="{DynamicResource LightBackground}">
 
 	<ScrollView>
-		<VerticalStackLayout Spacing="20" Padding="30">
+		<VerticalStackLayout Spacing="25" Padding="25">
 
-			<!-- Imagem do Hotel -->
-			<Image Source="hotel.jpg"
-                   HeightRequest="300"
-                   Aspect="AspectFit"
-                   HorizontalOptions="Center" />
+			<!-- HEADER COM EMOJI -->
+			<VerticalStackLayout Spacing="15" HorizontalOptions="Center">
+				<Label Text="🏨 Reserve seu Hotel"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="{DynamicResource Primary}" />
 
-			<Label Text="Reserva de Hotel"
-                   FontSize="24"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center" />
+				<Label Text="✨ Experiência única de hospedagem"
+                       FontSize="16"
+                       HorizontalOptions="Center"
+                       TextColor="{DynamicResource TextPrimary}" />
+			</VerticalStackLayout>
 
-			<!-- Nome do Hóspede -->
-			<Label Text="Nome do Hóspede:"/>
-			<Entry x:Name="txtNome"
-                   Placeholder="Digite seu nome"/>
+			<!-- CARD DO FORMULÁRIO -->
+			<Frame BackgroundColor="{DynamicResource CardBackground}"
+                   Padding="25"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   Margin="0,10">
 
-			<!-- Número de Quartos com Stepper -->
-			<Label Text="Número de Quartos:"/>
-			<Grid>
-				<Grid.ColumnDefinitions>
-					<ColumnDefinition Width="*" />
-					<ColumnDefinition Width="Auto" />
-				</Grid.ColumnDefinitions>
+				<VerticalStackLayout Spacing="20">
 
-				<Label x:Name="lblQuartos"
-                       Text="Quartos: 1"
-                       VerticalOptions="Center"/>
+					<!-- 👤 NOME DO HÓSPEDE -->
+					<VerticalStackLayout Spacing="8">
+						<Label Text="👤 Nome do Hóspede"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource TextPrimary}"/>
+						<Entry x:Name="txtNome"
+                               Placeholder="Digite seu nome completo"
+                               BackgroundColor="#F8F9FA"
+                               HeightRequest="50"/>
+					</VerticalStackLayout>
 
-				<Stepper Grid.Column="1"
-                        Minimum="1"
-                        Maximum="10"
-                        Increment="1"
-                        ValueChanged="OnStepperValueChanged"/>
-			</Grid>
+					<!-- 🛏️ QUARTOS -->
+					<VerticalStackLayout Spacing="8">
+						<Label Text="🛏️ Número de Quartos"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource TextPrimary}"/>
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="Auto" />
+							</Grid.ColumnDefinitions>
 
-			<!-- Data de Entrada com DatePicker -->
-			<Label Text="Data de Entrada:"/>
-			<DatePicker x:Name="dtpEntrada"
-                       Format="dd/MM/yyyy" />
+							<Frame Grid.Column="0"
+                                   BackgroundColor="#F8F9FA"
+                                   Padding="15"
+                                   CornerRadius="10">
+								<Label x:Name="lblQuartos"
+                                       Text="1 Quarto"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource Primary}"
+                                       VerticalOptions="Center"/>
+							</Frame>
 
-			<!-- Data de Saída com DatePicker -->
-			<Label Text="Data de Saída:"/>
-			<DatePicker x:Name="dtpSaida"
-                       Format="dd/MM/yyyy" />
+							<Stepper x:Name="stepperQuartos"
+                                    Grid.Column="1"
+                                    Minimum="1"
+                                    Maximum="10"
+                                    Increment="1"
+                                    ValueChanged="Stepper_ValueChanged"
+                                    VerticalOptions="Center"/>
+						</Grid>
+					</VerticalStackLayout>
 
-			<!-- Tipo de Quarto com Picker -->
-			<Label Text="Tipo de Quarto:"/>
-			<Picker x:Name="pkrTipoQuarto"
-                   Title="Selecione o tipo de quarto">
-				<Picker.Items>
-					<x:String>Standard</x:String>
-					<x:String>Deluxe</x:String>
-					<x:String>Suíte</x:String>
-					<x:String>Família</x:String>
-				</Picker.Items>
-			</Picker>
+					<!-- 📅 DATAS -->
+					<Grid ColumnSpacing="15">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
 
-			<!-- Botão para Confirmar -->
-			<Button Text="Confirmar Reserva"
-                   Clicked="OnConfirmarClicked"
-                   BackgroundColor="Blue"
-                   TextColor="White" />
+						<VerticalStackLayout Grid.Column="0" Spacing="8">
+							<Label Text="📅 Check-in"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource TextPrimary}"/>
+							<DatePicker x:Name="dtpEntrada"
+                                       Format="dd/MM/yyyy"/>
+						</VerticalStackLayout>
 
-			<!-- BOTÃO NOVO PARA TELA SOBRE -->
-			<Button Text="Sobre"
-                   Clicked="OnSobreClicked"
-                   BackgroundColor="Gray"
-                   TextColor="White" />
+						<VerticalStackLayout Grid.Column="1" Spacing="8">
+							<Label Text="📅 Check-out"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource TextPrimary}"/>
+							<DatePicker x:Name="dtpSaida"
+                                       Format="dd/MM/yyyy"/>
+						</VerticalStackLayout>
+					</Grid>
+
+                    <!-- TIPO DE QUARTO -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🏠 Tipo de Quarto"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#2C3E50"/>
+                        <Picker x:Name="pkrTipoQuarto"
+                            Title="Selecione o tipo de quarto"
+                            BackgroundColor="#F8F9FA"
+                            TextColor="#2C3E50"
+                            FontSize="14"
+                            HeightRequest="50"
+                            HorizontalOptions="Fill">
+                            <Picker.Items>
+                                <x:String>🛌 Standard</x:String>
+                                <x:String>⭐ Deluxe</x:String>
+                                <x:String>💎 Suíte</x:String>
+                                <x:String>👨‍👩‍👧‍👦 Família</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+			</Frame>
+
+			<!-- BOTÕES COM EMOJIS -->
+			<VerticalStackLayout Spacing="12">
+				<Button Text="✅ Confirmar Reserva"
+                       Clicked="OnConfirmarClicked"
+                       BackgroundColor="{DynamicResource Primary}"
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       HeightRequest="50"
+                       CornerRadius="10"/>
+
+				<Button Text="📋 Ver Minhas Reservas"
+                       Clicked="OnVerReservasClicked"
+                       BackgroundColor="{DynamicResource Secondary}"
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       HeightRequest="50"
+                       CornerRadius="10"/>
+
+				<Button Text="ℹ️ Sobre"
+                       Clicked="OnSobreClicked"
+                       BackgroundColor="#6C757D"
+                       TextColor="White"
+                       HeightRequest="50"
+                       CornerRadius="10"/>
+			</VerticalStackLayout>
 
 		</VerticalStackLayout>
 	</ScrollView>
-
 </ContentPage>

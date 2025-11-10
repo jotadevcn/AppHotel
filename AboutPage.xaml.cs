@@ -7,9 +7,6 @@
             InitializeComponent();
         }
 
-        private async void OnVoltarClicked(object sender, EventArgs e)
-        {
-            await Navigation.PopAsync();
-        }
+        private async void Button_Clicked(object sender, EventArgs e) => await Navigation.PopAsync();
     }
 }

@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppHotel.ReservasPage"
+             Title="Minhas Reservas"
+             BackgroundColor="{DynamicResource LightBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="25">
+
+            <Label Text="📋 Minhas Reservas" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center"
+                   TextColor="{DynamicResource Primary}" />
+
+            <Frame BackgroundColor="{DynamicResource CardBackground}"
+                   Padding="20"
+                   CornerRadius="15"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="João Silva - Suíte (2 quartos)" 
+                           FontSize="16"
+                           TextColor="{DynamicResource TextPrimary}"/>
+                    <Label Text="15/01/2025 - 20/01/2025" 
+                           FontSize="14"
+                           TextColor="#6C757D"/>
+
+                    <Label Text="Maria Santos - Deluxe (1 quarto)" 
+                           FontSize="16"
+                           TextColor="{DynamicResource TextPrimary}"/>
+                    <Label Text="10/02/2025 - 15/02/2025" 
+                           FontSize="14"
+                           TextColor="#6C757D"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="← Voltar" 
+                   Clicked="OnVoltarClicked"
+                   BackgroundColor="{DynamicResource Primary}"
+                   TextColor="White"
+                   FontAttributes="Bold"
+                   HeightRequest="50"
+                   CornerRadius="10"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -12,16 +12,10 @@
                    FontAttributes="Bold" 
                    HorizontalOptions="Center" />
 
-            <Image Source="developer.png" 
-                   HeightRequest="300" 
-                   Aspect="AspectFit" 
-                   HorizontalOptions="Center" />
-
             <Label Text="App Hotel - Sistema de Reservas" 
                    FontSize="18" 
                    HorizontalOptions="Center" />
 
-            
             <Label Text="Desenvolvedor: João Vitor Costa Nemen" 
                    FontSize="16" 
                    HorizontalOptions="Center" />
@@ -35,13 +29,10 @@
                    HorizontalOptions="Center" />
 
             <Button Text="Voltar" 
-                   Clicked="OnVoltarClicked" 
+                   Clicked="Button_Clicked"
                    BackgroundColor="Red" 
-                   TextColor="White" 
-                   HorizontalOptions="Center" 
-                   WidthRequest="200" />
+                   TextColor="White" />
 
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>
